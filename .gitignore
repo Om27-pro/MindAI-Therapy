@@ -1,0 +1,17 @@
+# Virtual env
+venv/
+
+# Cache
+__pycache__/
+*.pyc
+
+# Models
+*.h5
+*.pkl
+
+# Training files
+training.py
+training.ipynb
+
+# Optional
+intents.json

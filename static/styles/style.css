@@ -1,0 +1,232 @@
+/* --- Global & Base Setup --- */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: #f0f3f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* --- Main App Container --- */
+#app-container {
+    display: flex;
+    height: 90vh;
+    width: 95vw;
+    max-width: 650px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    background: white;
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Chat Container --- */
+#main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: white;
+}
+
+.msger-header {
+    padding: 18px 25px;
+    background-color: #f7f9fc;
+    border-bottom: 1px solid #d0d5dc;
+    display: flex;
+    align-items: center;
+    font-size: 1.25em;
+    font-weight: 800;
+    color: #1f3a5f;
+    border-radius: 20px 20px 0 0;
+}
+
+/* --- Chat Area --- */
+.msger-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: #ffffff;
+    background-image: url('https://www.transparenttextures.com/patterns/clean-textile.png');
+}
+
+/* --- Input Area --- */
+.msger-inputarea {
+    display: flex;
+    padding: 18px 25px;
+    border-top: 1px solid #d0d5dc;
+    background-color: #f7f9fc;
+    border-radius: 0 0 20px 20px;
+}
+
+.msger-input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #c4cad1;
+    border-radius: 12px;
+    margin-right: 12px;
+    font-size: 1em;
+    transition: all 0.2s;
+}
+
+.msger-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+.msger-send-btn {
+    padding: 10px 25px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+}
+
+.msger-send-btn:hover {
+    background: #0056b3;
+}
+
+/* --- Gender Buttons --- */
+.gender-btn {
+    padding: 10px 15px;
+    border: 2px solid #007bff;
+    background-color: white;
+    color: #007bff;
+    border-radius: 12px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.gender-btn:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* --- Messages --- */
+.msg {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+/* Avatar */
+.msg-img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Message Bubble */
+.msg-bubble {
+    padding: 16px 22px;
+    border-radius: 22px;
+    max-width: 80%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    font-size: 0.95em;
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease-out;
+}
+
+
+/* ===================================================
+   ✅ NEW BOT UI DESIGN (MODERN CHATGPT STYLE)
+   =================================================== */
+
+/* Bot Avatar */
+.left-msg .msg-img {
+    margin-right: 15px;
+    background: linear-gradient(135deg, #b3d9ff, #e6f2ff);
+    border: 3px solid #99caff;
+}
+
+/* Bot Bubble */
+.left-msg .msg-bubble {
+    background: linear-gradient(135deg, #f4f7fb, #e8f1ff);
+    color: #1f3a5f;
+    border-bottom-left-radius: 6px;
+    border-top-left-radius: 6px;
+    border-left: 5px solid #007bff;
+    position: relative;
+}
+
+/* Small bot tag */
+.left-msg .msg-bubble::before {
+    content: "AI";
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: #007bff;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+
+/* ===================================================
+   USER MESSAGE (UNCHANGED STYLE)
+   =================================================== */
+
+.right-msg {
+    flex-direction: row-reverse;
+}
+
+.right-msg .msg-img {
+    margin-left: 15px;
+    background-color: #007bff;
+    border: 3px solid #0056b3;
+}
+
+.right-msg .msg-bubble {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: white;
+    border-bottom-right-radius: 6px;
+}
+
+
+/* --- Markdown Formatting --- */
+.msg-text ul,
+.msg-text ol {
+    padding-left: 25px;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.msg-text li {
+    margin-bottom: 8px;
+}
+
+.msg-text strong {
+    color: #004c99;
+}
+
+.right-msg .msg-text strong {
+    color: white;
+}
+
+
+/* --- Animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
